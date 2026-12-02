@@ -8,7 +8,7 @@ The editor has a preset menu with eleven factory presets: Octave Up, Octave Down
 
 The MIDI control and the root note are left where they are, since they belong to how the plugin is played, not to the sound: a preset can be picked while a keyboard is playing it. Unlike the other plugins, Mix is part of the preset, because a harmony or a doubler is the shifted sound blended with the original, and an octave up is the shifted sound alone.
 
-Applying a preset sets each parameter through the host like a knob move, so it's undoable and recorded by automation. There's no preset parameter and nothing extra saved with the session: the menu shows a preset's name for as long as every parameter matches it, and "Custom" once something moves.
+Applying a preset sets each parameter through the host like a knob move, so it's undoable and recorded by automation. Factory presets add nothing to the session: the menu shows a preset's name for as long as every parameter matches it, and "Custom" once something moves. User presets sit beside them in the same menu, as JSON files (ADR 0013).
 
 ## Considered Options
 

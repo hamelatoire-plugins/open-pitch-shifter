@@ -2,7 +2,7 @@ use nice_plug::midi::Key;
 use nice_plug::prelude::*;
 use nice_plug_egui::EguiEditorState;
 use std::sync::atomic::{AtomicI32, AtomicUsize, Ordering};
-use std::sync::Arc;
+use std::sync::{Arc, RwLock};
 
 mod editor;
 pub mod notes;
@@ -10,6 +10,7 @@ pub mod notes;
 mod pitch;
 pub mod presets;
 pub mod shifter;
+pub mod user_presets;
 
 use shifter::{Settings, Shifter, MAX_CHANNELS, MAX_GRAIN_MS, MAX_SEMITONES, MIN_GRAIN_MS};
 
@@ -75,6 +76,11 @@ pub struct PitchShifterParams {
     /// The MIDI note that shifts by nothing.
     #[id = "root"]
     pub root: IntParam,
+
+    /// The user preset last loaded or saved, so the menu still shows it after the editor or
+    /// the project is reopened (ADR 0016).
+    #[persist = "user-preset"]
+    pub user_preset: Arc<RwLock<String>>,
 }
 
 fn percent(name: &str, default: f32) -> FloatParam {
@@ -118,6 +124,7 @@ impl Default for PitchShifterParams {
             root: IntParam::new("Root note", 60, IntRange::Linear { min: 0, max: 127 })
                 .with_value_to_string(Arc::new(notes::note_name))
                 .with_string_to_value(Arc::new(notes::parse_note)),
+            user_preset: Arc::new(RwLock::new(String::new())),
         }
     }
 }
