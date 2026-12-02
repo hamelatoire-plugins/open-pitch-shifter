@@ -15,7 +15,7 @@ Check changes to the editor in a host or the standalone, since the tests only co
 ## Where things are
 
 - `src/shifter.rs`: the granular shifter (ADR 0003), Correlate and Jitter (ADR 0004) and the latency (ADR 0005).
-- `src/lib.rs`: parameters, MIDI control (ADR 0006), latency reporting and what the editor reads. `src/editor.rs`: the window. `src/presets.rs`: the factory presets (ADR 0011).
+- `src/lib.rs`: parameters, MIDI control (ADR 0006), latency reporting and what the editor reads. `src/editor.rs`: the window. `src/presets.rs`: the factory presets (ADR 0011). `src/user_presets.rs`: user presets as JSON files (ADR 0013), copied unchanged from Open Lo-fi (its ADR 0016): change it there first, then copy it here.
 - `src/notes.rs`: note names. `src/pitch.rs`: the McLeod pitch detector from Open Auto Pitch, built only for the tests.
 
 ## Rules the code depends on
@@ -33,4 +33,5 @@ Check changes to the editor in a host or the standalone, since the tests only co
 - Commit with the GitHub noreply address. The repository is public, so personal email addresses, local paths and credentials stay out of commits.
 - Stage files by exact path.
 - Show visible changes with screenshots in the pull request description. For changes with nothing visible, say so instead.
+- User presets are the JSON files of ADR 0013 and the `user-preset` persisted field: keep the `#[persist]` key and the folder name `Hamelatoire/Open Pitch Shifter/Presets` stable, since renaming either hides existing presets.
 - After a release, `/update-website` brings `site/` up to date with it.

@@ -18,6 +18,10 @@ Rust with [nice-plug](https://codeberg.org/RustAudio/nice-plug) and egui.
   Third Above, Detune Doubler, Octave Shimmer, Tiny Voice, Giant Voice and Glitch Grains. They
   set the knobs and the mix and leave the MIDI control and root note where they are. The menu
   shows a preset's name until a knob moves.
+- **User presets**: save the current settings under a name of your own, load them from the same
+  menu as the factory presets, and delete them. Each one is a JSON file in
+  `Documents/Hamelatoire/Open Pitch Shifter/Presets` (`~/Library/Audio/Presets/Hamelatoire/...`
+  on macOS). The menu's Folder button opens it. See [ADR 0013](docs/adr/0013-user-presets.md).
 - A large readout of the shift with its ratio and interval, and a graph of the last five
   seconds of the waveform with the shift drawn over it. Drag the readout up or down to change
   the pitch (hold Shift for cents) and double-click it to reset.
