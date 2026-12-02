@@ -14,6 +14,10 @@ Rust with [nice-plug](https://codeberg.org/RustAudio/nice-plug) and egui.
 - **MIDI** control: hold a note and the sound shifts by its distance from the **Root** note, on
   top of the knobs, so a keyboard or a MIDI clip can play it as a melody.
 - **Mix** of the shifted sound with the original, for harmonies and doubling.
+- **Factory presets**: Octave Up, Octave Down, Sub Octave Blend, Fifth Above, Fourth Below,
+  Third Above, Detune Doubler, Octave Shimmer, Tiny Voice, Giant Voice and Glitch Grains. They
+  set the knobs and the mix and leave the MIDI control and root note where they are. The menu
+  shows a preset's name until a knob moves.
 - A large readout of the shift with its ratio and interval, and a graph of the last five
   seconds of the waveform with the shift drawn over it. Drag the readout up or down to change
   the pitch (hold Shift for cents) and double-click it to reset.
@@ -132,7 +136,8 @@ The tests run synthetic tones and noise through the shifter. They check that no 
 the input through exactly (with Correlate on and off), that shifts up to two octaves land
 within 8 cents of the target, that Correlate keeps the level within 1.5 dB, that every grain
 size shifts and changing it leaves no gap, that the latency matches the grain size, that the
-dry signal is delayed to match, and that processing never allocates.
+dry signal is delayed to match, that processing never allocates, and that every preset names
+real parameters in range, is recognised once applied and shifts a tone without NaNs.
 
 ## Releases
 
