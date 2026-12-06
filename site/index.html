@@ -172,11 +172,30 @@
             <h3>Linux <small>x86-64</small></h3>
             <ul class="files">
               <li>
+                <a data-asset-pattern="-linux-amd64\.deb$" data-fallback
+                   href="https://github.com/hamelatoire-plugins/open-pitch-shifter/releases/latest">
+                  <strong>Debian and Ubuntu</strong><span>Installs the VST3 and CLAP plugins system-wide (.deb)</span></a>
+              </li>
+              <li>
+                <a data-asset-pattern="-linux-x86_64\.rpm$" data-fallback
+                   href="https://github.com/hamelatoire-plugins/open-pitch-shifter/releases/latest">
+                  <strong>Fedora</strong><span>Installs the VST3 and CLAP plugins system-wide (.rpm)</span></a>
+              </li>
+              <li>
+                <a data-asset-pattern="-linux-x86_64\.pkg\.tar\.zst$" data-fallback
+                   href="https://github.com/hamelatoire-plugins/open-pitch-shifter/releases/latest">
+                  <strong>Arch</strong><span>Installs the VST3 and CLAP plugins system-wide (.pkg.tar.zst)</span></a>
+              </li>
+              <li>
                 <a data-asset="open-pitch-shifter-plugins-linux.zip"
                    href="https://github.com/hamelatoire-plugins/open-pitch-shifter/releases/latest/download/open-pitch-shifter-plugins-linux.zip">
-                  <strong>VST3 and CLAP</strong><span>open-pitch-shifter-plugins-linux.zip</span></a>
+                  <strong>VST3 and CLAP</strong><span>open-pitch-shifter-plugins-linux.zip, without root</span></a>
               </li>
             </ul>
+            <p>Install a package with <code>sudo apt install ./&lt;file&gt;</code>,
+              <code>sudo dnf install ./&lt;file&gt;</code> or <code>sudo pacman -U ./&lt;file&gt;</code>.
+              To remove it, use <code>apt remove</code>, <code>dnf remove</code> or <code>pacman -R</code>
+              with <code>open-pitch-shifter</code>.</p>
           </div>
         </div>
 
@@ -185,7 +204,8 @@
 
         <div class="install">
           <h3>Installing the plugins</h3>
-          <p>On Windows and macOS, the installers put the plugins in the right folders for you. Otherwise,
+          <p>On Windows and macOS, the installers put the plugins in the right folders for you, and on Linux
+            the packages install them system-wide. Otherwise,
             unzip and copy the <code>.vst3</code> and <code>.clap</code> bundles into your plugin
             folders, then rescan plugins in your DAW. On macOS, the Audio Unit
             (<code>.component</code>) goes in <code>~/Library/Audio/Plug-Ins/Components</code>.</p>
@@ -196,7 +216,7 @@
             <tbody>
               <tr><td>Windows</td><td><code>C:\Program Files\Common Files\VST3</code></td><td><code>C:\Program Files\Common Files\CLAP</code></td></tr>
               <tr><td>macOS</td><td><code>~/Library/Audio/Plug-Ins/VST3</code></td><td><code>~/Library/Audio/Plug-Ins/CLAP</code></td></tr>
-              <tr><td>Linux</td><td><code>~/.vst3</code></td><td><code>~/.clap</code></td></tr>
+              <tr><td>Linux</td><td><code>/usr/lib/vst3</code> (packages), <code>~/.vst3</code></td><td><code>/usr/lib/clap</code> (packages), <code>~/.clap</code></td></tr>
             </tbody>
           </table>
           <p>The macOS zips aren't signed, so macOS blocks them at first. After copying them,
