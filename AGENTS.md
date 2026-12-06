@@ -17,13 +17,14 @@ Check changes to the editor in a host or the standalone, since the tests only co
 - `src/shifter.rs`: the granular shifter (ADR 0003), Correlate and Jitter (ADR 0004) and the latency (ADR 0005).
 - `src/lib.rs`: parameters, MIDI control (ADR 0006), latency reporting and what the editor reads. `src/editor.rs`: the window. `src/presets.rs`: the factory presets (ADR 0011). `src/user_presets.rs`: user presets as JSON files (ADR 0013), copied unchanged from Open Lo-fi (its ADR 0016): change it there first, then copy it here.
 - `src/notes.rs`: note names. `src/pitch.rs`: the McLeod pitch detector from Open Auto Pitch, built only for the tests.
+- `installer/`: the Windows wizard (`windows/`, ADR 0009), the macOS package (`macos/`, ADR 0012) and the Linux packages (`linux/build.sh`: .deb, .rpm and Arch, system-wide, ADR 0014).
 
 ## Rules the code depends on
 
 - **Real-time safe `process`:** allocate every buffer in `Shifter::new`, and never lock on the audio thread. `assert_process_allocs` fails debug builds that allocate in `process`, and `processing_never_allocates` makes the same check in the tests; keep it passing.
 - **The latency is half a grain, the search radius and the interpolation margin** (ADR 0005). A grain may never read a sample that hasn't arrived; changing where grains start, the search radius or the interpolation means checking that bound. The plugin reports the latency to the host whenever Grain size changes.
 - **No shift passes the input through:** `no_shift_passes_the_input_through_after_the_latency` checks it with Correlate on and off; a change to the window, the scheduling or the search must keep it passing.
-- **Saved identities are permanent:** hosts save the parameter `#[id]`s, `CLAP_ID`, `VST3_CLASS_ID`, the AU's manufacturer and subtype codes in `au/CMakeLists.txt` (ADR 0010), the installer's `AppId` (ADR 0009) and the macOS package identifiers (ADR 0012). Renaming one breaks every saved session or install, so add new ones beside the old ones.
+- **Saved identities are permanent:** hosts save the parameter `#[id]`s, `CLAP_ID`, `VST3_CLASS_ID`, the AU's manufacturer and subtype codes in `au/CMakeLists.txt` (ADR 0010), the installer's `AppId` (ADR 0009) and the macOS package identifiers (ADR 0012) and the Linux package names (ADR 0014). Renaming one breaks every saved session or install, so add new ones beside the old ones.
 - **GPL-3.0-or-later:** the project's licence (ADR 0002). A new dependency needs a GPL-compatible licence.
 
 ## Pull requests
